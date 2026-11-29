@@ -1882,7 +1882,7 @@ if(SCENE){
       (ouvert ? '' : '</fieldset>')+
       (ouvert
         ? '<div class="barre-boutons"><button class="btn" type="button" id="fmEnvoyer">'+esc(T("fm.f.envoyer"))+'</button></div><p class="mention" id="fmRetour" style="margin-top:.8rem"></p>'
-        : '<div class="barre-boutons"><a class="btn" href="connexion.html?retour=dance.html">'+esc(T("fm.f.creer"))+'</a></div>')+
+        : '<div class="barre-boutons"><a class="btn" href="connexion.html?retour=dance.html#inscription">'+esc(T("fm.f.creer"))+'</a></div>')+
       '</div>';
 
     /* la liste des pays, reprise de celle du formulaire d'adhésion si elle existe */
@@ -2214,7 +2214,7 @@ if(SCENE){
     if(!voteOuvert()){ majVote(); totaux(); return; }
     if(!MOI){
       if(e) e.innerHTML = esc(T("f2.v.compte")) +
-        ' <a class="lien-clair" href="connexion.html?retour=dance.html#etape2">' + esc(T("fm.f.creer")) + '</a>';
+        ' <a class="lien-clair" href="connexion.html?retour=dance.html#inscription">' + esc(T("fm.f.creer")) + '</a>';
       return;
     }
     var pris = MES_VOTES.indexOf(c) >= 0;
@@ -2315,7 +2315,7 @@ if(SCENE){
       (ouvert
         ? '<div class="barre-boutons"><button class="btn" type="button" id="mv'+m.sfx+'Env">'+esc(T("f2.mur.env"))+'</button></div>'+
           '<p class="mention" id="mv'+m.sfx+'Dire" style="margin-top:.8rem"></p>'
-        : '<div class="barre-boutons"><a class="btn" href="connexion.html?retour=dance.html">'+esc(T("fm.f.creer"))+'</a></div>')+
+        : '<div class="barre-boutons"><a class="btn" href="connexion.html?retour=dance.html#inscription">'+esc(T("fm.f.creer"))+'</a></div>')+
       '</div>';
     var b = document.getElementById("mv"+m.sfx+"Env");
     if(b) b.addEventListener("click", function(){ deposer(m); });
