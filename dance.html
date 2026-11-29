@@ -2821,17 +2821,11 @@ async function lireChoresPretes(){
   await lireChoresPretes();
     var z = document.getElementById("fmChiffres");
     if(!z) return;
-    var amb = [], vid = [], rdv = [], votes = 0, nbAmb = null;
+    var amb = [], vid = [], rdv = [], votes = 0;
     if(window.db){
       try{
         var r1 = await db.from("asso_ambassadeurs_publics").select("pays,langues");
         if(!r1.error && r1.data) amb = r1.data;
-      }catch(e){}
-      /* Le nombre total d'inscrits, candidatures en attente comprises.
-         Cette vue ne rend qu'un chiffre : aucun nom, aucun pays. */
-      try{
-        var r0 = await db.from("asso_ambassadeurs_nombre").select("total").limit(1);
-        if(!r0.error && r0.data && r0.data.length) nbAmb = r0.data[0].total;
       }catch(e){}
       try{
         var r2 = await db.from("asso_videos_publiques").select("pays");
@@ -2859,7 +2853,7 @@ async function lireChoresPretes(){
       if(r.ville) villes[String(r.ville).trim().toLowerCase()] = 1;
     });
     z.innerHTML =
-      unChiffre(nbAmb === null ? amb.length : nbAmb, "n.amb", true) +
+      unChiffre(amb.length, "n.amb", true) +
       unChiffre(Object.keys(pays).length, "n.pays", true) +
       unChiffre(CHORES_PRETES, "n.chore") +
       unChiffre(vid.length, "n.vid", true) +
